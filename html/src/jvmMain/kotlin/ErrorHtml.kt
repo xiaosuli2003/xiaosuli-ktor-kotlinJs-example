@@ -9,7 +9,7 @@ fun HTML.errorHtml(error: String) {
         script(type = "module") {
             unsafe {
                 +"""
-                    import {errorJs} from '/js/ErrorJs.export.mjs';
+                    import {errorJs} from '/js/xiaosuli-auth-html/ErrorJs.export.mjs';
                     errorJs();
                 """.trimIndent()
             }

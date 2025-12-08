@@ -5,6 +5,8 @@ kotlinxDatetime = "0.6.2"
 kotlinxSerializationJSON = "1.8.1"
 kotlinxCoroutines = "1.10.2"
 logback = "1.5.13"
+kotlinx-html-jvm="0.12.0"
+kotlinx-browser="0.5.0"
 
 [libraries]
 ktor-server-core = { module = "io.ktor:ktor-server-core" }
@@ -12,6 +14,9 @@ ktor-server-netty = { module = "io.ktor:ktor-server-netty" }
 ktor-server-html-builder = { module = "io.ktor:ktor-server-html-builder" }
 
 logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+
+kotlinx-html-jvm = { module = "org.jetbrains.kotlinx:kotlinx-html-jvm", version.ref = "kotlinx-html-jvm" }
+kotlinx-browser = { module = "org.jetbrains.kotlinx:kotlinx-browser", version.ref = "kotlinx-browser" }
 
 kotlinGradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 kotlinxDatetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinxDatetime" }

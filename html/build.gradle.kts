@@ -8,32 +8,63 @@ kotlin {
 
     js(IR) {
         // 选择编译目标（浏览器/Node.js）
-        browser {
+        browser()
+        /*browser {
             webpackTask {
                 enabled = false
             }
-            /*@OptIn(ExperimentalDistributionDsl::class)
+            testTask {
+                enabled = false
+            }
+            @OptIn(ExperimentalDistributionDsl::class)
             distribution {
                 val outputFile = rootDir.resolve("app/src/main/resources/static/js22")
                 outputDirectory.set(outputFile)
-            }*/
-        }
+            }
+        }*/
 
         binaries.executable()
-
         compilerOptions {
             target = "es2015"
-            // 关键：禁用编译器的代码合并，强制按文件输出
+            // TODO: 禁用编译器的代码合并，强制按文件输出
             freeCompilerArgs = listOf("-Xir-per-file")
         }
     }
 
     sourceSets {
         jvmMain.dependencies {
-            implementation("org.jetbrains.kotlinx:kotlinx-html-jvm:0.12.0")
+            implementation(libs.kotlinx.html.jvm)
         }
         jsMain.dependencies {
-            implementation("org.jetbrains.kotlinx:kotlinx-browser:0.5.0")
+            implementation(libs.kotlinx.browser)
         }
     }
 }
+
+// 禁用 NPM 相关任务
+/*tasks.withType<KotlinNpmInstallTask> {
+    enabled = false
+}
+tasks.withType<KotlinNpmCachesSetup> {
+    enabled = false
+}
+tasks.withType<KotlinPackageJsonTask> {
+    enabled = false
+}
+tasks.withType<RootPackageJsonTask> {
+    enabled = false
+}*/
+// 禁用 Yarn 相关任务
+/*
+tasks.withType<YarnLockCopyTask> {
+    enabled = false
+}
+tasks.withType<YarnLockStoreTask> {
+    enabled = false
+}
+tasks.withType<YarnLockUpgradeTask> {
+    enabled = false
+}
+tasks.withType<YarnSetupTask> {
+    enabled = false
+}*/

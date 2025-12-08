@@ -9,7 +9,7 @@ fun HTML.helloHtml() {
         script(type = "module") {
             unsafe {
                 +"""
-                    import {helloJs} from '/js/HelloJs.export.mjs';
+                    import {helloJs} from '/js/xiaosuli-auth-html/HelloJs.export.mjs';
                     helloJs();
                 """.trimIndent()
             }
